@@ -42,9 +42,9 @@ const VIEWS = {
   // High water: the sea at the stilt decks, the flats gone, the flood horn up.
   hightide: {
     tide: 'high',
-    pos: [44, 14.5, 78],
-    target: [58, 8.4, 60],
-    fov: 52,
+    pos: [38, 30, 118],
+    target: [56, 7, 62],
+    fov: 56,
     player: [50, 10.1, 68],
     facing: 0.6,
     sun: 6,

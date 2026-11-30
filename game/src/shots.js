@@ -45,7 +45,7 @@ const VIEWS = {
     pos: [38, 30, 118],
     target: [56, 7, 62],
     fov: 56,
-    player: [50, 10.1, 68],
+    player: [52, 10.1, 72],
     facing: 0.6,
     sun: 6,
     shells: 12,
@@ -54,7 +54,7 @@ const VIEWS = {
   // Low water: chests bared on the sandbar, mid-break, with the causeway behind.
   treasure: {
     tide: 'low',
-    pos: [66, 8.8, 88],
+    pos: [90, 9, 74],
     target: [77, 5.4, 74],
     fov: 50,
     player: [76.2, 6.1, 70.2],

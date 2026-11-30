@@ -1,1 +1,8 @@
-[{"name":"1-cover.jpg","query":"?shot=cover&tide=low&seed=7"},{"name":"2-title.jpg","query":"?shot=title&tide=low&seed=7"},{"name":"3-hightide.jpg","query":"?shot=hightide&tide=high&seed=7"},{"name":"4-treasure.jpg","query":"?shot=treasure&tide=low&seed=7"}]
+{
+  "shots": [
+    { "name": "cover", "file": "screenshots/1-cover.jpg" },
+    { "name": "title", "file": "screenshots/2-title.jpg" },
+    { "name": "hightide", "file": "screenshots/3-hightide.jpg" },
+    { "name": "treasure", "file": "screenshots/4-treasure.jpg" }
+  ]
+}

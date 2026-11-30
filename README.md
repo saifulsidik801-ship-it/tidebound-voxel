@@ -1,16 +1,27 @@
 # TIDEBOUND
 
-A voxel archipelago survival game where the sea is the clock. Break open 12 sunstone chests on the tidal flats before the water comes back, harvest shells, and ride the tide cycle to stay alive.
+A voxel archipelago survival game where the tide is the clock — collect 12 sunstones from chests on the tidal flats before the water comes back.
 
 ## How to play
 
-- Move with WASD, jump with Space, break blocks and chests with left click, place blocks with right click.
-- Watch the tide gauge: when the water rises, the flats flood and oxygen starts draining.
-- Collect 12 sunstones from chests scattered across the flats to win.
-- The first screenshot is the cover; play offline in any desktop browser by opening `game/index.html`.
+- **WASD** — move
+- **Mouse** — look around (click the canvas to lock the pointer)
+- **Space** — jump
+- **Left click** — mine a block; click a chest to collect a sunstone
+- **Right click** — place the selected block
+- **1–9** — select a hotbar slot
+- **M** — mute or unmute the sound
+
+Watch the tide gauge. Low tide exposes the sandbars and the sunstone chests; high tide floods them.
+
+Your oxygen drains while your head is underwater and refills when you surface. A low warning tone plays when the tide starts rising.
+
+Collect all 12 sunstones to win, and keep your head above water — you lose if you drown.
 
 ## Live
 
-[![make.fun · make-minecraft-01](https://make.fun/badge/make-minecraft-01.svg)](https://make.fun/bounty/make-minecraft-01?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
-[![rank](https://make.fun/badge/make-minecraft-01/saifulsidik801-ship-it/tidebound-voxel/rank.svg)](https://make.fun/bounty/make-minecraft-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
-[![reward](https://make.fun/badge/make-minecraft-01/saifulsidik801-ship-it/tidebound-voxel/reward.svg)](https://make.fun/bounty/make-minecraft-01?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+[![Bounty](https://make.fun/badge/make-minecraft-01.svg)](https://make.fun/bounty/make-minecraft-01)
+
+[![Leaderboard rank](https://make.fun/badge/make-minecraft-01/saifulsidik801-ship-it/tidebound-voxel/rank.svg)](https://make.fun/bounty/make-minecraft-01/leaderboard)
+
+[![Reward](https://make.fun/badge/make-minecraft-01/saifulsidik801-ship-it/tidebound-voxel/reward.svg)](https://make.fun/bounty/make-minecraft-01)

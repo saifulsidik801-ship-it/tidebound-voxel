@@ -378,7 +378,8 @@ function newGame() {
   debris.clear();
 
   player = new Player(world, camera, canvas);
-  player.applySlot(5, true);
+  player.applySlot(4, true);
+  player.frozen = state.mode !== 'playing';
   player.onBreak = onBreak;
   player.onPlace = onPlace;
   player.onSelect = (index) => hud.select(index);
@@ -393,7 +394,7 @@ function newGame() {
   state.sweptTimer = 0;
   tide.reset(0.06);
   sea.update(0, tide.level);
-  hud.select(5);
+  hud.select(4);
   hud.setHint('Stay above the waterline when it returns.');
 }
 
@@ -485,6 +486,14 @@ function announce(dt) {
 
 /** Air and footing: the two ways the sea can end a run. */
 function hazards(dt) {
+  if (player.lastFall > 0) {
+    state.health -= player.lastFall;
+    player.lastFall = 0;
+    if (state.health <= 0) {
+      finish(false, 'You came down hard on the reef rock. Your footing gave out before the tide did.');
+      return;
+    }
+  }
   const under = tide.level > player.position.y + 1.5;
   if (under) {
     state.oxygen -= dt * (tide.level > player.position.y + 2.4 ? 9.5 : 7.0);
@@ -577,6 +586,7 @@ function update(dt) {
     sea.update(dt, tide.level);
     world.update(dt, { tideLevel: tide.level, player });
     player.update(dt, tide.level);
+    applyFog(tide.level > player.position.y + 1.6);
     titleCamera(dt);
     debris.update(dt);
     hud.update({
@@ -677,6 +687,7 @@ function bindUi() {
       $('win-screen').classList.remove('on');
       $('lose-screen').classList.remove('on');
       state.mode = 'playing';
+      player.frozen = false;
       hud.setVisible(true);
       hud.setObjective('Break open 12 sunstone chests on the flats before the sea takes them back.');
       hud.alert('A new tide, a new archipelago', true, 3.4);
@@ -689,6 +700,7 @@ function bindUi() {
       $('win-screen').classList.remove('on');
       $('lose-screen').classList.remove('on');
       state.mode = 'playing';
+      player.frozen = false;
       hud.setVisible(true);
     }
   });
@@ -731,7 +743,7 @@ async function boot() {
   blockMaterial = new THREE.MeshLambertMaterial({ map: atlas, vertexColors: true });
   newGame();
   hud.setLoading('');
-  hud.setVisible(!shotMode || shotReq.shot !== 'title');
+  hud.setVisible(state.mode === 'playing');
   ready = true;
 
   if (shotMode) {

@@ -277,6 +277,7 @@ export class Player {
   }
 
   update(dt, tideLevel) {
+    if (this.frozen) this.keys.clear();
     const keys = this.keys;
     this.clock += dt;
     this.breakCooldown = Math.max(0, this.breakCooldown - dt);

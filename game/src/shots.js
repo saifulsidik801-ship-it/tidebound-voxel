@@ -18,9 +18,9 @@ const VIEWS = {
   // The hero frame: pier in the foreground, village and palms behind, bare flats and chests to the right.
   cover: {
     tide: 'low',
-    pos: [68, 21.5, 114],
-    target: [53, 8.6, 74],
-    fov: 47,
+    pos: [67, 17.5, 103],
+    target: [55, 9.4, 76],
+    fov: 48,
     player: [62.5, 10.1, 80.4],
     facing: -2.1,
     sun: 4,
@@ -54,11 +54,11 @@ const VIEWS = {
   // Low water: chests bared on the sandbar, mid-break, with the causeway behind.
   treasure: {
     tide: 'low',
-    pos: [66, 8.6, 88],
-    target: [77, 5.2, 74],
+    pos: [66, 8.8, 88],
+    target: [77, 5.4, 74],
     fov: 50,
     player: [76.2, 6.1, 70.2],
-    facing: 2.5,
+    facing: 0.62,
     sun: 3,
     shells: 9,
     hud: true,

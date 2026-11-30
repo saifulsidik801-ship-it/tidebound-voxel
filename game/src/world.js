@@ -269,9 +269,7 @@ export class World {
   /* ---------------- generation ---------------- */
 
   generate() {
-    const seed = this.seed;
     this.carveSeafloor();
-    this.carveIslands();
     this.scatterCoral();
     this.buildVillage();
     this.buildDocks();
@@ -368,10 +366,11 @@ export class World {
     this.spawn = { x: vx + 4.5, y: deck + 1.2, z: vz + 6.5 };
   }
 
-  /** A palm-wood post from the sea bed up to `fromY`. */
+  /** A palm-wood post from the first solid block below `fromY` up to `fromY`. */
   leg(x, fromY, z) {
-    const ground = this.topY(x, z);
-    for (let y = ground + 1; y <= fromY; y++) this.set(x, y, z, PALM);
+    let y = fromY;
+    while (y > 0 && !this.isSolid(x, y, z)) y--;
+    for (let yy = y + 1; yy <= fromY; yy++) this.set(x, yy, z, PALM);
   }
 
   /** One hut: legs, plank floor, plank walls with a door and windows, a broad frond roof. */
@@ -969,8 +968,10 @@ export class World {
       return { kind: 'chest', id };
     }
     if (id === SHELL) {
+      // Only shells the island grew pay out; a shell you placed yourself is just a block.
       const at = this.shells.findIndex((s) => s.x === x && s.y === y && s.z === z);
-      if (at >= 0) this.shells.splice(at, 1);
+      if (at < 0) return { kind: 'block', id };
+      this.shells.splice(at, 1);
       return { kind: 'shell', id };
     }
     return { kind: 'block', id };
